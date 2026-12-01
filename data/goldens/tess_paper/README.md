@@ -1,0 +1,18 @@
+# TESS common-window physical replay
+
+Run `python gold_tess_paper.py` from the package root. This is the selected 57-unit comparison used in the paper (Sect. 4.2 and Fig. 8). Its physical replay starts from the selected quiet epochs, sky directions, native pixel solid angles, 100 μm dust-map samples, fitted image backgrounds (B) and unresolved-star estimates (U). The selected epochs and the image fits are held inputs here. A 25 × 25 pixel-level example is available through `tess.py`.
+
+## Physical reconstruction
+
+For each of 250 windows the STScI/Leinert model (Z2) averages the full list of selected times. ZodiSURF scattering (Z0) uses the original evenly spaced subset of at most 50 times per window, a geocentric observer and the 0.30–1.10 μm wavelength nodes. The supported samples have solar elongation above 80 degrees. Adding the band integral of the isotropic residual gives Z1. Each model also includes the same unresolved stars and the dust-map DGL. The DGL law caps the intensity at 25 MJy/sr and blends the north and south spectra over Galactic latitudes of ±25°. A single TESS Vega scale of 1.021408688828167 multiplies each complete window model.
+
+The runner checks the recalculated Z2, Z0, isotropic and DGL rates against the archived window rates within 1e-7 relative error. Within each visit it takes the median of the window ratios, then takes a median over visits for each unit. It checks all three observed/model ratios for every unit. The medians across 57 units are 0.975444 (Z2), 1.201333 (Z0) and 1.091006 (Z1).
+
+The paper's total-sky RMS uses the opposite ratio. Form (Z1 total model / observed B) − 1 in each window, take the medians across windows then visits, and take the root mean square across the 57 equally weighted units. The replay checks those individual errors before computing the approximately 9.81% result. This is a comparison of total background in this selected sample. The 156,075 entries count cadences per window. A cadence can recur across windows observing different fields.
+
+## Data and provenance
+
+- The reference values come from the authors' independent test of the same 57-unit calculation. The inputs originate in the TESS selection of 14 October 2026, used unchanged since an earlier draft.
+- `geometry.csv` selects seven columns from the authors' TESS window table. The window key joins the package's existing `data/tess/common_windows.csv` in the original order. That table supplies B and U and independent expected component rates. The FFI tile directions and pixel areas come from their local WCS. The 100 μm column holds the retained SFD map samples in MJy/sr.
+- `tess_l16_cadences.npz` and `tess_common_units.csv` are exact copies of the authors' inputs. Decode the two successive integer differences into the original float64 BTJD bits, then split at the stored lengths. Times are TDB JD − 2457000. For an FFI use the exposure midpoint. For a TESScut use the selected TIME entries. The source MAST products and visits are listed in the existing `data/tess/common_visits.csv`.
+- `band_folds.json` contains the method's integrals over the TESS response. It holds 17 solar-weighted node coefficients for the scattering calculation, one isotropic rate per steradian and two hemispheric DGL rates per steradian per unit 100 μm intensity. The effective collecting area is 0.0073984642963915905 m² before the Vega transfer. To independently regenerate those integrals supply the original response to `python gold_tess_paper.py --response-file tess-response-function-v2.0.csv`. The 1 nm TSIS-1, Chellew, and isotropic-residual inputs are in the package. [HEASARC TESS instrument response v2.0, 2020-07-30](https://heasarc.gsfc.nasa.gov/docs/tess/data/tess-response-function-v2.0.csv)
