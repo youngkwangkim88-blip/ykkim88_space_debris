@@ -1,6 +1,6 @@
 """Reproduce the supplement's single-read 0.5 s E12 near-threshold pair.
 
-Pass the unpacked public reproduction release (v30) using --release.
+Pass the unpacked public reproduction release (v31) using --release.
 Use --plot-only to render the retained calibrated native pixels without scipy or POPPY.
 """
 import argparse
@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 SUP = Path(__file__).resolve().parents[1] / "supplement"
-ARCHIVE = SUP / "single_read_r8.npz"
+ARCHIVE = SUP / "single_read.npz"
 EXPOSURE = 0.5
 
 
@@ -103,7 +103,7 @@ if __name__=="__main__":
     mode=parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--release",type=Path)
     mode.add_argument("--plot-only",action="store_true")
-    parser.add_argument("--output", type=Path, default=SUP.parent / "figures/single_read_r8.png")
+    parser.add_argument("--output", type=Path, default=SUP.parent / "figures/single_read.png")
     parser.add_argument("--archive", type=Path, default=ARCHIVE, help="input or regenerated frame archive")
     args=parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)

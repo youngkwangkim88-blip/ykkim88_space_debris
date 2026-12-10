@@ -1,4 +1,4 @@
-"""Sky maps for the Galactic components of `synth-sky-background/v1`: SFD (Lambert ZEA) and HEALPix readers,"""
+"""Sky maps for the Galactic components of `sky-background/v1`: SFD (Lambert ZEA) and HEALPix readers,"""
 
 from __future__ import annotations
 

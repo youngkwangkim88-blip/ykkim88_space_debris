@@ -5,7 +5,7 @@ CLIP_SIGMA, CLIP_ITERS = 3.0, 5
 ORBIT_GAP_DAYS = 1.0
 BTJD_OFFSET_JD = 2457000.0
 SATURATION_T, SATURATION_MASK_PX = 7.0, 1.5
-PRF_GRID_REV2 = [
+PRF_GRID = [
     (0.55, 0.05, 1.5),
     (0.55, 0.05, 2.5),
     (0.55, 0.05, 3.5),
@@ -178,7 +178,7 @@ def star_image_halo(x, y, flux, ny, nx, sigma_core, f_halo, sigma_halo):
 
 
 def fit_background(img, x, y, flux, tmag):
-    """SPEC_REV2.md section 3.3 revision 2: the 60-point PRF family, weights that also down-weight star-dominated pixels."""
+    """Fit the background over the 60-point PRF family, with weights that also down-weight star-dominated pixels."""
     ny, nx = img.shape
     yy, xx = np.mgrid[0:ny, 0:nx]
     mask = np.isfinite(img)
@@ -186,7 +186,7 @@ def fit_background(img, x, y, flux, tmag):
         mask &= (xx - xs) ** 2 + (yy - ys) ** 2 > SATURATION_MASK_PX**2
     b0 = max(float(np.percentile(img[mask], 10)), 1.0)
     out = []
-    for sc, f, sh in PRF_GRID_REV2:
+    for sc, f, sh in PRF_GRID:
         s_img = star_image_halo(x, y, flux, ny, nx, sc, f, sh)
         wts = 1.0 / (np.abs(img) + 1.0) / (1.0 + (s_img / b0) ** 2)
         A = np.stack([np.ones(mask.sum()), s_img[mask]], axis=1)

@@ -1,4 +1,4 @@
-"""Draw all article and supplementary figures or select figures by their paper labels."""
+"""Draw all article and supplementary figures or select figures by key; paper/README.md maps keys to figures."""
 import argparse
 from pathlib import Path
 
@@ -7,23 +7,23 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from paper.sources import annual_sky_fields, catalogue_edge_profiles_r8, redraw_figures
-from paper.sources import reference_plate_readout, single_read_r8
+from paper.sources import annual_sky_fields, catalogue_edge_profiles, redraw_figures
+from paper.sources import reference_plate_readout, single_read
 
 FIGURES = {
     "1": ("geometry", redraw_figures.geometry),
     "2": ("material_refl", redraw_figures.specimens),
-    "3": ("factor_shares_r8", redraw_figures.shares),
-    "4": ("paper_ranges_r8", redraw_figures.ranges),
-    "5": ("first_exposure_E12_r8", redraw_figures.crop_sequence),
+    "3": ("factor_shares", redraw_figures.shares),
+    "4": ("paper_ranges", redraw_figures.ranges),
+    "5": ("first_exposure_E12", redraw_figures.crop_sequence),
     "6": ("sky_spectral_trade", redraw_figures.sky_response_trade),
     "7": ("speed_anchors", redraw_figures.virtual_speeds),
     "8": ("speed", redraw_figures.speed_ranges),
     "9": ("reference_coadd", reference_plate_readout.draw),
-    "10": ("catalogue_edge_profiles_r8", catalogue_edge_profiles_r8.draw),
+    "10": ("catalogue_edge_profiles", catalogue_edge_profiles.draw),
     "11": ("loss", redraw_figures.paired_sky_ranges),
     "12": ("tess_checks", redraw_figures.tess),
-    "S10": ("single_read_r8", single_read_r8.draw),
+    "S10": ("single_read", single_read.draw),
     "S11": ("production_coadd_example", redraw_figures.exposure_sums),
     "S12": ("annual_sky_fields", annual_sky_fields.draw),
 }
@@ -56,7 +56,7 @@ def main():
                 draw(output)
             else:
                 draw()
-        print(f"Fig. {key}: {output}")
+        print(f"key {key}: {output}")
 
 if __name__ == "__main__":
     main()

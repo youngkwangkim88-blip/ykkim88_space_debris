@@ -11,8 +11,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 SUP = ROOT / "supplement"
-EXAMPLES = SUP / "catalogue_edge_pixels_r8.npz"
-RESULT = ROOT / "figures" / "catalogue_edge_profiles_r8.png"
+EXAMPLES = SUP / "catalogue_edge_pixels.npz"
+RESULT = ROOT / "figures" / "catalogue_edge_profiles.png"
 SIDE = 81
 
 

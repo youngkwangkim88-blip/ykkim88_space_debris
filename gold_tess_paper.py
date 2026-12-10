@@ -87,7 +87,7 @@ def run(*, response_file=None):
     params = zs.load_parameters(SKY / "zodisurf_model_v1.json")
     fields = read_csv(DATA / "geometry.csv")
     windows = tess.rows("common_windows.csv")
-    with np.load(DATA / "tess_l16_cadences.npz", allow_pickle=False) as archive:
+    with np.load(DATA / "tess_cadences.npz", allow_pickle=False) as archive:
         bits = np.cumsum(np.cumsum(archive["second_differences"], dtype="<i8"), dtype="<i8")
         times = bits.view("<f8")
         lengths = archive["window_lengths"]

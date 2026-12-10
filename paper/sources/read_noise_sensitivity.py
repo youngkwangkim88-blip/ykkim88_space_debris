@@ -1,6 +1,6 @@
 """Re-evaluate the two annual skies for 100 rotating states with either read-noise value.
 
-Run with Python, NumPy and SciPy and a v30 checkout supplied as the argument.
+Run with Python, NumPy and SciPy and a v31 checkout supplied as the argument.
 """
 from pathlib import Path
 import argparse

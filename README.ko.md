@@ -1,6 +1,6 @@
 # 회전하는 우주파편의 우주 기반 광학 탐지거리 — 재현 코드와 자료
 
-논문 *Space-based optical detection range of rotating debris: Exposure, sky radiance and spectral response*의 계산을 재현하는 코드와 자료다. 논문은 이 저장소의 `v30` 태그를 인용한다. `python paper_figures.py`를 실행하면 `figures/`에 PNG가 저장된다. 그림 키(1–12, S9–S12)는 이전 원고의 번호이며, [그림별 입력·계산 목록](paper/README.md)에 투고본 그림 번호와의 대응을 적었다. 투고본 그림(그림 5(C,D), 6(C), S8, S9 포함)은 보충자료의 Data file S1에서 다시 그린다. Python 3.10에서 의존성을 설치하면 기본 재현에는 인터넷 연결이 필요하지 않다. [그림별 입력·계산 목록](paper/README.md) · [v30 공개판](https://github.com/youngkwangkim88-blip/ykkim88_space_debris/tree/v30) · [영문 안내](README.md) · [원자료와 이용 조건](SOURCES.md)
+논문 *Space-based optical detection range of rotating debris: Exposure, sky radiance and spectral response*의 계산을 재현하는 코드와 자료다. 논문은 이 저장소의 `v31` 태그를 인용한다. `python paper_figures.py`를 실행하면 `figures/`에 PNG가 저장된다. 그림 키(1–12, S9–S12)는 이전 원고의 번호이며, [그림별 입력·계산 목록](paper/README.md)에 투고본 그림 번호와의 대응을 적었다. 투고본 그림(그림 5(C,D), 6(C), S8, S9 포함)은 보충자료의 Data file S1에서 다시 그린다. Python 3.10에서 의존성을 설치하면 기본 재현에는 인터넷 연결이 필요하지 않다. [그림별 입력·계산 목록](paper/README.md) · [v31 공개판](https://github.com/youngkwangkim88-blip/ykkim88_space_debris/tree/v31) · [영문 안내](README.md) · [원자료와 이용 조건](SOURCES.md)
 
 ```sh
 python -m pip install -r requirements.txt
@@ -14,6 +14,7 @@ python goldens.py
 - **단노출 합성** — `python coadd.py`는 같은 네 초 동안 수집한 광자를 단일 4초 노출 또는 2·0.5·0.1초 판독으로 나누어, 한 장으로 합쳤을 때와 시간순 원본을 보존했을 때의 가중 SNR을 대조한다.
 - **TESS 실측** — `python tess.py`는 동봉한 25×25화소 FITS에서 731개 시점으로 배경 78.947314 e⁻/화소/s를 얻는다. 총배경 오차 9.80885%는 별도 관측창 250개의 측광표를 방문·표본 순으로 집계한 값이다.
 - **통계 검산** — `python factors.py`는 저장된 SNR 격자에서 그림 2와 표 S5의 주효과와 속도·위상각의 총효과를 계산한다. `python reproduce.py`는 위 예제와 광자·판독잡음을 새로 뽑는 512회 분산 검산을 함께 실행한다.
+- **섬광과 짧은 프레임 (보충자료 그림 S10)** — `python glint.py --figure figures/glint_streaks.png`는 회색판과 알루미늄판의 초기 상태 100가지를 각각 자신의 SNR 10 거리에 놓고 4초 한 장과 0.5초 여덟 장을 대조한다. 4초 전하의 절반 이상이 0.5초 안에 들어오는 상태는 알루미늄 35가지, 회색 0가지다. 프레임을 따로 가중한 SNR 중앙값은 두 표면 모두 약한 하늘에서 1.14배, 강한 하늘에서 1.33배이고, 여덟 장 중 가장 좋은 한 장이 SNR 10에 이르는 알루미늄 상태는 20가지와 38가지다.
 - **그림 7의 거리 감소율** — `python figure11.py --output figure11.csv`는 같은 4초 E12 광적 68건에 두 연중 시야의 중심 배경 0.711367 및 3.230306 e⁻/화소/s를 적용한다. 광적별 거리 감소율 중앙값은 9.6872%, 5–95백분위는 8.3176–10.3045%다. 회색판 100개 초기 상태의 중앙거리 감소율은 9.9406%다. 이전 원고의 `figure36.py`는 43개 장면의 시야 평균에서 최소·최대를 골라 7.5844%를 얻었다. [광적 입력과 표본 선택](data/figure36/README.md)
 - **판독잡음 민감도** — `python paper/sources/read_noise_sensitivity.py`로 4초 회색판의 판독잡음을 3.3에서 11.96 e⁻ RMS로 바꾸면 배경에 따른 중앙거리 감소율이 9.94%에서 1.55%로 달라지는 계산을 재현한다.
 
@@ -33,7 +34,7 @@ python goldens.py
 | --- | --- |
 | `lunar` | 달 중심이 광축에서 28.5° 떨어진 두 가상 관측을 검산한다. 기존 CMV E12 표본의 달 미광은 3.42261 e⁻/화소/s이며 반그림자 경계 밖 여유각은 0.09740°다. 논문의 7월 가상 sCMOS 사례(표 S6)에서 달이 더한 전자율은 E5 0.44030, E12 0.50909 e⁻/화소/s다. 공개 광학 함수와 검출면에서 직접 적분한 값, 논문에서 읽은 달 반사율과 배플 감쇠 곡선을 대조한다. [입력과 계산 조건](data/goldens/lunar/README.md) |
 | `tess` | 과거 21×21 컷아웃 59개의 관측 바닥값과 해당 시각에서 계산한 황도광을 대조한다. 황도면 5개의 관측/모형 중앙값은 0.91830, 반태양 방향 48개의 선형 적합 후 상대 RMS는 4.811%였다. 각각 당시 허용 범위를 벗어났다. 각 컷아웃의 MAST 요청도 제공한다. [관측값과 절차](data/goldens/tess/README.md) |
-| `tess_paper` | 논문(4.2절, 그림 8)의 250개 관측창에서 실제 시각·시선·TESS 대역 계수로 황도광, 확산 은하광과 등방 잔여광을 다시 계산한다. 보관된 관측값·미분해 별빛을 사용해 98회 방문과 57개 표본을 집계하고 원고의 총배경 상대오차를 복원한다. [입력과 검산](data/goldens/tess_paper/README.md) |
+| `tess_paper` | 논문(TESS 대역의 하늘 복사휘도, 그림 8)의 250개 관측창에서 실제 시각·시선·TESS 대역 계수로 황도광, 확산 은하광과 등방 잔여광을 다시 계산한다. 보관된 관측값·미분해 별빛을 사용해 98회 방문과 57개 표본을 집계하고 원고의 총배경 상대오차를 복원한다. [입력과 검산](data/goldens/tess_paper/README.md) |
 | `blender` | Blender 선형 영상을 화소 단위로 적분한다. 세 형상·세 자세·두 반사법칙의 18조건에서 최대 상대차는 0.107%다. 이 중 판형 6조건은 공개 파편 광도 함수를 직접 검사한다. 별도 회전 노출은 36개 시점의 광속을 적산한다. [영상 자료와 재렌더링 방법](data/goldens/blender/README.md) |
 | `motion` | 초기 궤도 상태 16,000개를 노출 전체에 걸쳐 전파하고, 광자 중심의 예측 위치 공분산을 비선형 투영 표본과 대조한다. 궤적 위에서 광자가 퍼지는 폭도 별도로 출력한다. |
 | `calibration` | 판독잡음 13 e⁻ RMS, 화소마다 감도와 암전류가 다른 검출기에서 4초 고정 광원을 관측한 20,000회 실험이다. 보정만 고려한 분산비는 1.00164, 과학 영상의 잡음까지 포함하면 0.99052다. |

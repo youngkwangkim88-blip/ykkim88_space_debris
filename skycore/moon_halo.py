@@ -1,4 +1,4 @@
-"""The Moon's scattered light around its masked disk, for `synth-sky-background/v1`."""
+"""The Moon's scattered light around its masked disk, for `sky-background/v1`."""
 
 from __future__ import annotations
 
@@ -484,7 +484,7 @@ def _moon_seen_from(geometry):
     g, r_au = phase_angle_deg(moon_dir, geometry["moon_distance_km"], geometry["sun_direction_gcrs"], geometry["sun_distance_km"])
     return moon_dir, observer, g, r_au
 
-V2_SCHEMA = "synth-sky-background/v1:moon_stray_light_v2"
+V2_SCHEMA = "sky-background/v1:moon_stray_light_v2"
 
 V2_MODE = "MOON_STRAY_LIGHT_V2_LIU2021_PST_ADDED_RATE"
 

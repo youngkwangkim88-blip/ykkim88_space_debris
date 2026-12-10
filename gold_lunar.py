@@ -135,4 +135,4 @@ def run():
     fit = json.loads(PST_RECORD.read_text(encoding="utf-8"))["fit"]
     pst = moon.Liu2021ExponentialPST(fit["a"], fit["k_per_deg"])
     return {"published_curves": figure_checks(table, pst), "historical_cmv_e12": cmv_stress(table, pst),
-            "v27_july_virtual_scmos": paper_scenes()}
+            "july_virtual_scmos": paper_scenes()}

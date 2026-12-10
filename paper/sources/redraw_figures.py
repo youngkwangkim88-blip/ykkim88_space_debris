@@ -1,4 +1,4 @@
-"""Plot the v30 paper from retained scientific inputs. Run python paper_figures.py."""
+"""Plot the v31 paper from retained scientific inputs. Run python paper_figures.py."""
 import json
 from pathlib import Path
 
@@ -31,8 +31,8 @@ def geometry():
     fig.subplots_adjust(left=.025,right=.985,wspace=.16,top=.86,bottom=.07)
     for a,title in zip(axs,("(a) Observation geometry","(b) Surface geometry","(c) Controlled shapes")):
         a.set_aspect("equal");a.axis("off");a.set_title(title,loc="left",weight="bold",pad=8)
-    def arrow(a,start,end,color=GREY):
-        a.annotate("",end,start,arrowprops=dict(arrowstyle="-|>",lw=1.05,color=color,shrinkA=0,shrinkB=0))
+    def arrow(a,start,end,color=GREY,ls="-"):
+        a.annotate("",end,start,arrowprops=dict(arrowstyle="-|>",lw=1.05,color=color,shrinkA=0,shrinkB=0,linestyle=ls))
     def arc(a,origin,radius,lo,hi):
         a.add_patch(Arc(origin,2*radius,2*radius,theta1=lo,theta2=hi,color=GREY,lw=.8))
     a=axs[0];a.set(xlim=(-1.,3.35),ylim=(-.48,2.62))
@@ -43,18 +43,25 @@ def geometry():
     arrow(a,o,d);arrow(a,o,o+[1.72,0]);arrow(a,d,d+sun,color=ORANGE);arrow(a,o,o+sun*.96,color=ORANGE)
     a.scatter(*o,marker="s",c=GREY,s=15);a.scatter(*d,c=TEAL,s=16)
     a.text(*((o+d)/2+[-.12,.13]),r"$d$",ha="center")
-    a.text(*(o+[-.06,-.21]),"O");a.text(*(d+[.11,-.02]),"D")
+    a.text(*(o+[-.21,-.09]),"O",ha="center",va="center");a.text(*(d+[.11,-.02]),"D")
     a.text(*(o+[1.42,-.05]),"Camera axis",ha="center",va="top",fontsize=7)
     a.text(*(d+sun+[.08,0]),"To Sun",color=ORANGE,va="center",fontsize=7.6)
-    arc(a,o,.65,0,phi);a.text(*(o+[.75,.08]),"β")
+    arc(a,o,.65,0,phi);a.text(*(o+[.75,.15]),"β")
     arc(a,o,.47,phi,psi);a.text(*(o+[.14,.56]),"ε")
     arc(a,d,.37,psi,180+phi);a.text(*(d+[-.56,.1]),"α")
     b=axs[1];b.set(xlim=(-1.45,1.36),ylim=(-.36,2.15))
     b.add_patch(Polygon([[-1,-.12],[.64,-.12],[.95,.1],[-.66,.1]],fc="#d8e9ef",ec="#557a88"))
-    for end,color,label,shift in [((0,1.85),GREY,"n",(.08,.00)),((-.91,1.43),ORANGE,"s",(-.17,.01)),((1.00,1.06),TEAL,"v",(.10,.02))]:
+    s_end=np.array([-.91,1.43]);length=float(np.hypot(*s_end))
+    s_deg=float(np.degrees(np.arctan2(s_end[1],s_end[0])));v_deg=30.0
+    v_end=length*.86*np.array([np.cos(np.radians(v_deg)),np.sin(np.radians(v_deg))])
+    h_deg=(s_deg+v_deg)/2
+    h_end=1.42*np.array([np.cos(np.radians(h_deg)),np.sin(np.radians(h_deg))])
+    for end,color,label,shift in [((0,1.85),GREY,"n",(-.17,-.02)),(tuple(s_end),ORANGE,"s",(-.17,.01)),(tuple(v_end),TEAL,"v",(.08,.00))]:
         arrow(b,(0,0),end,color);b.text(end[0]+shift[0],end[1]+shift[1],label,color=color,fontsize=10,style="italic")
-    arc(b,(0,0),.79,90,122.5);arc(b,(0,0),.63,46.7,90)
-    b.text(-.54,.90,r"$\theta_i$");b.text(.27,.72,r"$\theta_o$")
+    arrow(b,(0,0),tuple(h_end),"#7a4b8a","--")
+    b.text(h_end[0]+.06,h_end[1]+.02,"h",color="#7a4b8a",fontsize=10,style="italic")
+    arc(b,(0,0),.79,90,s_deg);arc(b,(0,0),.50,v_deg,90)
+    b.text(-.54,.90,r"$\theta_i$");b.text(.40,.42,r"$\theta_o$")
     c=axs[2];c.set(xlim=(-1.2,1.65),ylim=(-.23,2.34))
     def box(x,y,thick,fill):
         u,v=np.array([.79,0]),np.array([.36,.23])
@@ -111,7 +118,7 @@ def ranges():
     ax.legend(handles=[Line2D([],[],color=col,marker=m,label=b,lw=1,ms=4) for b,col,m in (("E5",GREY,"s"),("E12",TEAL,"o"))],loc="lower center",bbox_to_anchor=(.53,.96),ncol=2)
     ax.set(xlim=(125,505),ylim=(-.05,5.1),yticks=[],xlabel="Range at expected SNR 10 (km)")
     ax.spines["left"].set_visible(False);ax.grid(axis="x",alpha=.18)
-    save(fig,"paper_ranges_r8")
+    save(fig,"paper_ranges")
 
 
 def crop_sequence():
@@ -138,7 +145,7 @@ def crop_sequence():
     ax.legend(loc="upper center",ncol=2,borderaxespad=0);ax.grid(axis="y",alpha=.18)
     note=fig.add_subplot(gs[3,1]);note.axis("off")
     fig.colorbar(im,cax=note.inset_axes([.05,.66,.82,.13]),orientation="horizontal",ticks=[-6,9,24]);note.text(.45,.11,"Calibrated\ne⁻/pixel",ha="center")
-    save(fig,"first_exposure_E12_r8")
+    save(fig,"first_exposure_E12")
 
 
 def virtual_speeds():
@@ -331,12 +338,12 @@ def shares():
     c.legend(handles=[Line2D([],[],color=col,marker=m,ls="",label=word)
                       for col,m,word in ((TEAL,"o","Speed"),(ORANGE,"s","Phase"))],
              loc="lower right",bbox_to_anchor=(1,1),ncol=2,fontsize=8,columnspacing=1)
-    save(fig,"factor_shares_r8")
+    save(fig,"factor_shares")
 
 
 
 def speed_ranges():
-    """Figure 8: median threshold range for a 10 cm grey plate at four seconds."""
+    """Key 8 (Fig. 6(A,B)): median threshold range for a 10 cm grey plate at four seconds."""
     grid = pd.read_csv(DATA / "controlled_10cm.csv", dtype={"spin": str})
     plate = grid[(grid["shape"] == "plate") & (grid.material == "grey")
                  & (grid["T"] == 4) & (grid.sky == "pilot")]

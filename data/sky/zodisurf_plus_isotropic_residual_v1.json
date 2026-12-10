@@ -20,7 +20,7 @@
   "provider": "the body of zodisurf_model.zodisurf_provider(wave_nm, solar_sed_w_m2_nm), unchanged (zodisurf_model._kernel_provider), refusing at domain.sun_angle_min_deg of this declaration",
   "parameters": {
    "path": "data/sky/zodisurf_model_v1.json",
-   "sha256": "6a6336061d442e22f0fc335fc47fe88070012ce92306b3551b1db813a0c77458"
+   "sha256": "25590d97fa99e85c649092fca98b581a99c775f9d0ea3cad57682078f85e96ab"
   },
   "rule": "the sum is built on exactly this parameter file; a provider built on any other parameters is refused"
  },
@@ -107,5 +107,5 @@
   "declaration_sha256": "27886b9ccd1a4eb050ef862826f4bf1ed4df6f6fa4fe0a4c16b425154df97c67",
   "what": "this declaration with the limit at 80 deg (revision 2026-10-14); the only change of effect is domain.sun_angle_min_deg and the token it implies"
  },
- "declaration_sha256": "fa37a44c7174bd31b5c344be55e9899bfa0178655a8846a06ac1044e06624897"
+ "declaration_sha256": "cce358e39851a855fd68061d165ea049a0bc2546617155c5f5cde718b93c31c4"
 }

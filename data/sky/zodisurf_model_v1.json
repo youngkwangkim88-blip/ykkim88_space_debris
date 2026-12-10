@@ -1,5 +1,5 @@
 {
- "schema": "synth-sky-zodisurf-parameters/v1",
+ "schema": "sky-zodisurf-parameters/v1",
  "status": "DECLARED_NAMED_ALTERNATIVE_ZODISURF_ALONE_NOT_THE_DEFAULT",
  "model_id": "ZODISURF_SKYSURF11_KELSALL1998_GEOMETRY",
  "named_alternative": "ZODISURF_ALONE",

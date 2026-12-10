@@ -1,4 +1,4 @@
-"""`synth-sky-background/v1`: direction-dependent diffuse sky for the declared camera."""
+"""`sky-background/v1`: direction-dependent diffuse sky for the declared camera."""
 
 from __future__ import annotations
 
