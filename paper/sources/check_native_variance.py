@@ -1,4 +1,4 @@
-"""Check the bright-background 4 s virtual-camera variance from the public v31 inputs."""
+"""Check the bright-background 4 s virtual-camera variance from the public inputs."""
 import argparse
 import json
 from pathlib import Path

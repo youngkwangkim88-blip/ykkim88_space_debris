@@ -2,7 +2,7 @@
 
 `figure32.py` prints this panel under its earlier-draft label "Fig. 5(a) / Fig. S9(a)".
 
-`e12_weak_frame1.npz` contains a lossless extraction from the manuscript supplement's `sequences/E12_weak_date.npz`. The arrays `target_e` (float32), `raw_dn` (uint16), and `calibrated_e` (float32) are frame index 0 of that cube. `sky_rate` (electrons per pixel per second), `distance_km`, and `crop_x` (five integer horizontal offsets in native pixels) are copied from the same archive.
+`e12_weak_frame1.npz` contains a lossless extraction from the authors' simulated weak-sky E12 sequence of Fig. 4, which this release does not include. The arrays `target_e` (float32), `raw_dn` (uint16), and `calibrated_e` (float32) are its frame index 0. `sky_rate` (electrons per pixel per second), `distance_km`, and `crop_x` (five integer horizontal offsets in native pixels) are copied from the same sequence.
 
 Run `python figure32.py` from the repository root. The example starts from the noiseless source expectation of a rotating grey plate at 329.523 km, integrated for 4 s. The sky rate is 0.7113665 electrons per pixel per second. On the 65 × 1,259 pixel stripe swept across five exposures, seed 8202 generates fixed maps of sensitivity, dark rate and offset, then 64 dark reads and 32 flat reads. The first 65 × 305 crop starts at column 0. A separate seed (88331) generates its raw science frame. Only the target, sky rate and offsets enter those calculations. The stored raw and calibrated images serve as pixel-level checks.
 

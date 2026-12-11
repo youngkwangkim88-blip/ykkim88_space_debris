@@ -2,9 +2,9 @@
 
 ## Figure data in this release
 
-The camera crops and calibration masters, tabulated ranges, factor shares, sampled image speeds and anonymized FY-1C analog magnitude differences are the authors’ simulation outputs. Catalog elements supply the dynamics of the virtual fragments. Size uses individual radar cross sections where available and an analog distribution otherwise. The simulations assign surfaces, shapes and spin. The public extracts use grouped trial labels or retain the model quantities needed to draw each example.
+The simulated camera frame, tabulated ranges, factor shares, sampled image speeds and anonymized FY-1C analog magnitude differences are the authors’ simulation outputs. Catalog elements supply the dynamics of the virtual fragments. Size uses individual radar cross sections where available and an analog distribution otherwise. The simulations assign surfaces, shapes and spin. The public extracts use grouped trial labels or retain the model quantities each example needs.
 
-Figure S1 uses response-weighted numerical reductions of the Steckel coupon measurements credited below. Figure 8 uses the authors’ reduced TESS pixels within the published mask, the modeled Galactic field and the 57 grouped measurements. The original calibrated images are identified by the [MAST product manifest](data/tess/site2_ffi.csv). Figure S2 supplies band-integrated rates at sampled locations in two detector footprints, local SFD intensity samples and geometry. The source atlases and catalogs are external. [Figure inputs and calculations](paper/README.md).
+Figure S1 uses response-weighted numerical reductions of the Steckel coupon measurements credited below. Figure 8 uses the authors’ reduced TESS pixels within the published mask, the modeled Galactic field and the 57 grouped measurements. The original calibrated images are identified by the [MAST product manifest](data/tess/site2_ffi.csv). Figure S2 supplies band-integrated rates at sampled locations in two detector footprints, local SFD intensity samples and geometry. The source atlases and catalogs are external. [Supplementary calculations and figure data](paper/README.md).
 
 ## Model inputs and attribution
 

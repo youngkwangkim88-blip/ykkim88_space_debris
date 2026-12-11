@@ -1,10 +1,9 @@
 # 회전하는 우주파편의 우주 기반 광학 탐지거리 — 재현 코드와 자료
 
-논문 *Space-based optical detection range of rotating debris: Exposure, sky radiance and spectral response*의 계산을 재현하는 코드와 자료다. 논문은 이 저장소의 `v31` 태그를 인용한다. `python paper_figures.py`를 실행하면 `figures/`에 PNG가 저장된다. 그림 키(1–12, S9–S12)는 이전 원고의 번호이며, [그림별 입력·계산 목록](paper/README.md)에 투고본 그림 번호와의 대응을 적었다. 투고본 그림(그림 5(C,D), 6(C), S8, S9 포함)은 보충자료의 Data file S1에서 다시 그린다. Python 3.10에서 의존성을 설치하면 기본 재현에는 인터넷 연결이 필요하지 않다. [그림별 입력·계산 목록](paper/README.md) · [v31 공개판](https://github.com/youngkwangkim88-blip/ykkim88_space_debris/tree/v31) · [영문 안내](README.md) · [원자료와 이용 조건](SOURCES.md)
+논문 *Space-based optical detection range of rotating debris: Exposure, sky radiance and spectral response*의 계산을 재현하는 코드와 자료다. 그림을 다시 그리는 스크립트는 이 저장소의 `v31` 태그에 들어 있다. 아래 명령은 이 저장소의 입력으로 논문의 계산을 재현한다. 추가 검산과 그림에 쓴 자료는 [보충 계산과 그림 자료](paper/README.md)에 정리했다. 그림 5(C,D), 6(C), S8, S9의 입력은 보충자료의 Data file S1에 있다. Python 3.10에서 의존성을 설치하면 기본 재현에는 인터넷 연결이 필요하지 않다. [보충 계산과 그림 자료](paper/README.md) · [v32 공개판](https://github.com/youngkwangkim88-blip/ykkim88_space_debris/tree/v32) · [영문 안내](README.md) · [원자료와 이용 조건](SOURCES.md)
 
 ```sh
 python -m pip install -r requirements.txt
-python paper_figures.py
 python reproduce.py
 python goldens.py
 ```
@@ -14,7 +13,7 @@ python goldens.py
 - **단노출 합성** — `python coadd.py`는 같은 네 초 동안 수집한 광자를 단일 4초 노출 또는 2·0.5·0.1초 판독으로 나누어, 한 장으로 합쳤을 때와 시간순 원본을 보존했을 때의 가중 SNR을 대조한다.
 - **TESS 실측** — `python tess.py`는 동봉한 25×25화소 FITS에서 731개 시점으로 배경 78.947314 e⁻/화소/s를 얻는다. 총배경 오차 9.80885%는 별도 관측창 250개의 측광표를 방문·표본 순으로 집계한 값이다.
 - **통계 검산** — `python factors.py`는 저장된 SNR 격자에서 그림 2와 표 S5의 주효과와 속도·위상각의 총효과를 계산한다. `python reproduce.py`는 위 예제와 광자·판독잡음을 새로 뽑는 512회 분산 검산을 함께 실행한다.
-- **섬광과 짧은 프레임 (보충자료 그림 S10)** — `python glint.py --figure figures/glint_streaks.png`는 회색판과 알루미늄판의 초기 상태 100가지를 각각 자신의 SNR 10 거리에 놓고 4초 한 장과 0.5초 여덟 장을 대조한다. 4초 전하의 절반 이상이 0.5초 안에 들어오는 상태는 알루미늄 35가지, 회색 0가지다. 프레임을 따로 가중한 SNR 중앙값은 두 표면 모두 약한 하늘에서 1.14배, 강한 하늘에서 1.33배이고, 여덟 장 중 가장 좋은 한 장이 SNR 10에 이르는 알루미늄 상태는 20가지와 38가지다.
+- **섬광과 짧은 프레임 (보충자료 그림 S10)** — `python glint.py`는 회색판과 알루미늄판의 초기 상태 100가지를 각각 자신의 SNR 10 거리에 놓고 4초 한 장과 0.5초 여덟 장을 대조한다. 4초 전하의 절반 이상이 0.5초 안에 들어오는 상태는 알루미늄 35가지, 회색 0가지다. 프레임을 따로 가중한 SNR 중앙값은 두 표면 모두 약한 하늘에서 1.14배, 강한 하늘에서 1.33배이고, 여덟 장 중 가장 좋은 한 장이 SNR 10에 이르는 알루미늄 상태는 20가지와 38가지다.
 - **그림 7의 거리 감소율** — `python figure11.py --output figure11.csv`는 같은 4초 E12 광적 68건에 두 연중 시야의 중심 배경 0.711367 및 3.230306 e⁻/화소/s를 적용한다. 광적별 거리 감소율 중앙값은 9.6872%, 5–95백분위는 8.3176–10.3045%다. 회색판 100개 초기 상태의 중앙거리 감소율은 9.9406%다. 이전 원고의 `figure36.py`는 43개 장면의 시야 평균에서 최소·최대를 골라 7.5844%를 얻었다. [광적 입력과 표본 선택](data/figure36/README.md)
 - **판독잡음 민감도** — `python paper/sources/read_noise_sensitivity.py`로 4초 회색판의 판독잡음을 3.3에서 11.96 e⁻ RMS로 바꾸면 배경에 따른 중앙거리 감소율이 9.94%에서 1.55%로 달라지는 계산을 재현한다.
 

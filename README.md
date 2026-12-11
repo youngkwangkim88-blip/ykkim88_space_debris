@@ -1,16 +1,15 @@
 # Space-based optical detection range of rotating debris
 
-Code and data for the paper *Space-based optical detection range of rotating debris: Exposure, sky radiance and spectral response*. The paper cites tag `v31` of this repository. Change a fragment's material, spin, angular speed, exposure, sensor response or background and calculate its expected SNR and SNR-10 range. Measure a sky background directly from a calibrated TESS time series. [한국어 실행 안내](README.ko.md) · [Input sources and reuse](SOURCES.md).
+Code and data for the paper *Space-based optical detection range of rotating debris: Exposure, sky radiance and spectral response*. Tag `v31` of this repository also contains scripts that redraw the paper's figures. Change a fragment's material, spin, angular speed, exposure, sensor response or background and calculate its expected SNR and SNR-10 range. Measure a sky background directly from a calibrated TESS time series. [한국어 실행 안내](README.ko.md) · [Input sources and reuse](SOURCES.md).
 
 ## Run the paper examples
 
-Run `python paper_figures.py` to draw the figures from the inputs in this repository as PNGs in `figures/`. Its figure keys (1–12, S9–S12) follow an earlier draft of the paper; [the figure index](paper/README.md) maps each key to the submitted figure and identifies the inputs and starting point of each calculation. The submitted figures, including Figs. 5(C,D), 6(C), S8 and S9, are redrawn from Data file S1 of the Supplementary Materials. [v31 release](https://github.com/youngkwangkim88-blip/ykkim88_space_debris/tree/v31).
+The commands below reproduce the paper's calculations from the inputs in this repository. [Supplementary calculations and figure data](paper/README.md) lists further checks and the files behind the figures. Data file S1 of the Supplementary Materials holds the inputs of Figs. 5(C,D), 6(C), S8 and S9. [v32 release](https://github.com/youngkwangkim88-blip/ykkim88_space_debris/tree/v32).
 
 With Python 3.10, create a virtual environment, activate it, and run the commands below. Installing the pinned packages needs a package index or a wheel cache. The examples then run offline with the files in this directory.
 
 ```sh
 python -m pip install -r requirements.txt
-python paper_figures.py
 python reproduce.py
 python goldens.py
 ```
@@ -25,7 +24,7 @@ python goldens.py
 | `python figure11.py --output figure11.csv` | Fig. 7: apply 0.711367 and 3.230306 e⁻/native pixel/s to each of 68 selected 4 s E12 virtual-fragment trails. The median paired range loss is 9.6872% (P5–P95, 8.3176–10.3045%). The gray plate loses 9.9406% of its median range over 100 initial states. [Moment inputs](data/figure36/README.md). |
 | `python paper/sources/read_noise_sensitivity.py` | Re-evaluate sky losses at 3.3 and 11.96 e⁻ RMS, including the decrease from 9.94% to 1.55% for the 4 s gray plate. |
 | `python reproduce.py` | Runs the preceding examples and a 512-draw Monte Carlo check. For the historical 13 e⁻ read-noise streak the measured-to-analytic weighted variance ratio is 1.06615. The range and coadd examples use the paper's separate 3.3 e⁻ virtual sCMOS. |
-| `python glint.py --figure figures/glint_streaks.png` | Fig. S10: repeat the comparison of one 4 s exposure with eight 0.5 s frames for the grey and aluminum plates over the same 100 initial states, each placed at its own SNR-10 range (E12). At least half of the 4 s charge arrives within 0.5 s in 35 aluminum states and in no grey state. Weighting the frames separately raises the median SNR by a factor of 1.14 under the weak sky and 1.33 under the strong sky for both surfaces. The best of the eight frames alone reaches SNR 10 in 20 and 38 aluminum states. `--output glint_states.csv` writes the per-state table. |
+| `python glint.py` | Fig. S10: repeat the comparison of one 4 s exposure with eight 0.5 s frames for the grey and aluminum plates over the same 100 initial states, each placed at its own SNR-10 range (E12). At least half of the 4 s charge arrives within 0.5 s in 35 aluminum states and in no grey state. Weighting the frames separately raises the median SNR by a factor of 1.14 under the weak sky and 1.33 under the strong sky for both surfaces. The best of the eight frames alone reaches SNR 10 in 20 and 38 aluminum states. `--output glint_states.csv` writes the per-state table. |
 
 ### Rebuild a detector frame and check the PSF
 
