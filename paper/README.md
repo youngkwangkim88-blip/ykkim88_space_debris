@@ -1,6 +1,6 @@
 # Supplementary calculations and figure data
 
-From the repository root, install the [pinned requirements](../requirements.txt) and run the commands below. [Model and observation examples](../README.md) · [Sources and attribution](../SOURCES.md).
+From the repository root, install the [pinned requirements](../requirements.txt) and run the commands below. [Model and observation examples](../README.md) · [Sources and attribution](../SOURCES.md) · [Supplementary Materials (Word)](SupplementaryMaterials.docx).
 
 ## Supplementary calculations
 

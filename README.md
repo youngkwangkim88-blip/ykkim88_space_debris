@@ -1,10 +1,10 @@
 # Space-based optical detection range of rotating debris
 
-Code and data for the paper *Space-based optical detection range of rotating debris: Exposure, sky radiance and spectral response*. Tag `v31` of this repository also contains scripts that redraw the paper's figures. Change a fragment's material, spin, angular speed, exposure, sensor response or background and calculate its expected SNR and SNR-10 range. Measure a sky background directly from a calibrated TESS time series. [한국어 실행 안내](README.ko.md) · [Input sources and reuse](SOURCES.md).
+Code and data for the paper *Space-based optical detection range of rotating debris: Exposure, sky radiance and spectral response*. Tag `v31` of this repository also contains scripts that redraw the paper's figures. The paper's links name tag `v32`; tag `v33` adds only the Supplementary Materials as a Word document. Change a fragment's material, spin, angular speed, exposure, sensor response or background and calculate its expected SNR and SNR-10 range. Measure a sky background directly from a calibrated TESS time series. [한국어 실행 안내](README.ko.md) · [Input sources and reuse](SOURCES.md).
 
 ## Run the paper examples
 
-The commands below reproduce the paper's calculations from the inputs in this repository. [Supplementary calculations and figure data](paper/README.md) lists further checks and the files behind the figures. Data file S1 of the Supplementary Materials holds the inputs of Figs. 5(C,D), 6(C), S8 and S9. [v32 release](https://github.com/youngkwangkim88-blip/ykkim88_space_debris/tree/v32).
+The commands below reproduce the paper's calculations from the inputs in this repository. [Supplementary calculations and figure data](paper/README.md) lists further checks and the files behind the figures. Data file S1 of the [Supplementary Materials](paper/SupplementaryMaterials.docx) holds the inputs of Figs. 5(C,D), 6(C), S8 and S9. [v33 release](https://github.com/youngkwangkim88-blip/ykkim88_space_debris/tree/v33).
 
 With Python 3.10, create a virtual environment, activate it, and run the commands below. Installing the pinned packages needs a package index or a wheel cache. The examples then run offline with the files in this directory.
 

@@ -1,6 +1,6 @@
 # 회전하는 우주파편의 우주 기반 광학 탐지거리 — 재현 코드와 자료
 
-논문 *Space-based optical detection range of rotating debris: Exposure, sky radiance and spectral response*의 계산을 재현하는 코드와 자료다. 그림을 다시 그리는 스크립트는 이 저장소의 `v31` 태그에 들어 있다. 아래 명령은 이 저장소의 입력으로 논문의 계산을 재현한다. 추가 검산과 그림에 쓴 자료는 [보충 계산과 그림 자료](paper/README.md)에 정리했다. 그림 5(C,D), 6(C), S8, S9의 입력은 보충자료의 Data file S1에 있다. Python 3.10에서 의존성을 설치하면 기본 재현에는 인터넷 연결이 필요하지 않다. [보충 계산과 그림 자료](paper/README.md) · [v32 공개판](https://github.com/youngkwangkim88-blip/ykkim88_space_debris/tree/v32) · [영문 안내](README.md) · [원자료와 이용 조건](SOURCES.md)
+논문 *Space-based optical detection range of rotating debris: Exposure, sky radiance and spectral response*의 계산을 재현하는 코드와 자료다. 그림을 다시 그리는 스크립트는 이 저장소의 `v31` 태그에 들어 있다. 논문의 링크는 `v32` 태그를 가리키며, `v33` 태그는 여기에 보충자료 Word 문서만 더했다. 아래 명령은 이 저장소의 입력으로 논문의 계산을 재현한다. 추가 검산과 그림에 쓴 자료는 [보충 계산과 그림 자료](paper/README.md)에 정리했다. 그림 5(C,D), 6(C), S8, S9의 입력은 [보충자료](paper/SupplementaryMaterials.docx)의 Data file S1에 있다. Python 3.10에서 의존성을 설치하면 기본 재현에는 인터넷 연결이 필요하지 않다. [보충 계산과 그림 자료](paper/README.md) · [v33 공개판](https://github.com/youngkwangkim88-blip/ykkim88_space_debris/tree/v33) · [영문 안내](README.md) · [원자료와 이용 조건](SOURCES.md)
 
 ```sh
 python -m pip install -r requirements.txt
